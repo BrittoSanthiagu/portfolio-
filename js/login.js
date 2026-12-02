@@ -1,0 +1,2 @@
+const form=document.getElementById("login-form"),msg=document.getElementById("login-message");
+form.addEventListener("submit",async e=>{e.preventDefault();msg.textContent="Signing in…";msg.className="form-message";try{const db=getPortfolioClient();const {error}=await db.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});if(error)throw error;location.href="admin.html";}catch(err){msg.textContent=err.message;msg.className="form-message error";}});
